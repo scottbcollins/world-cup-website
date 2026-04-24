@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate World Cup 2026 Guide — USA, Mexico & Canada</title>
+<style>
+/* ══════════════════════════════════════════════════════════════
+   CSS — GLOBAL TOKENS & RESET
+   ══════════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --wc-red: #8A1538;
+  --wc-blue: #003087;
+  --wc-gold: #D4AF37;
+  --wc-green: #006847;
+  --wc-dark: #0f0f1e;
+  --wc-card: rgba(255,255,255,0.05);
+  --wc-card-border: rgba(255,255,255,0.08);
+  --wc-glass: rgba(255,255,255,0.06);
+  --wc-text: #e8e8f0;
+  --wc-muted: rgba(255,255,255,0.45);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.35);
+  --gold-glow: 0 0 20px rgba(212,175,55,0.25);
+  --transition: 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Open Sans',sans-serif;background:var(--wc-dark);color:var(--wc-text);overflow-x:hidden;line-height:1.6;}
+
+/* ── Utility ── */
+.container{max-width:1360px;margin:0 auto;padding:0 24px;}
+.gold{color:var(--wc-gold);}
+
+/* ── Scroll Reveal ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ══════════════════════════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#003087 0%,#0f0f1e 35%,#8A1538 65%,#006847 100%);
+}
+.hero-bg-ring{position:absolute;border-radius:50%;border:2px solid rgba(212,175,55,0.1);top:50%;left:50%;transform:translate(-50%,-50%);}
+.hero-bg-ring:nth-child(1){width:500px;height:500px;animation:ringPulse 5s ease-in-out infinite;}
+.hero-bg-ring:nth-child(2){width:720px;height:720px;animation:ringPulse 5s ease-in-out infinite 1.2s;}
+.hero-bg-ring:nth-child(3){width:940px;height:940px;animation:ringPulse 5s ease-in-out infinite 2.4s;}
+@keyframes ringPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.6;}50%{transform:translate(-50%,-50%) scale(1.06);opacity:.2;}}
+
+/* floating particles */
+.particle{position:absolute;width:4px;height:4px;background:var(--wc-gold);border-radius:50%;opacity:0;animation:floatUp linear infinite;}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(0);}10%{opacity:.7;transform:scale(1);}90%{opacity:.3;}100%{opacity:0;transform:translateY(-100vh) scale(0);}}
+
+.hero-content{position:relative;z-index:2;padding:0 20px;}
+.hero-flags{font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:1rem;letter-spacing:8px;}
+.hero h1{
+  font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:5px;
+  font-size:clamp(3rem,9vw,7.5rem);line-height:1;
+  background:linear-gradient(135deg,#fff 20%,var(--wc-gold) 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:.4rem;
+}
+.hero .tagline{
+  font-family:'Oswald',sans-serif;font-size:clamp(1.1rem,2.8vw,1.9rem);
+  color:var(--wc-gold);letter-spacing:7px;text-transform:uppercase;margin-bottom:1.2rem;
+}
+.hero .meta{font-size:1rem;color:rgba(255,255,255,.7);margin-bottom:2rem;}
+.hero .meta span{margin:0 6px;}
+
+/* countdown */
+.countdown{display:flex;justify-content:center;gap:clamp(12px,3vw,28px);flex-wrap:wrap;margin-bottom:1.5rem;}
+.cd-item{text-align:center;}
+.cd-num{font-family:'Oswald',sans-serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:700;color:var(--wc-gold);line-height:1;}
+.cd-label{font-size:.72rem;text-transform:uppercase;letter-spacing:2px;color:var(--wc-muted);margin-top:2px;}
+
+.hero-cta{
+  display:inline-block;padding:14px 44px;border:2px solid var(--wc-gold);border-radius:50px;
+  color:var(--wc-gold);font-family:'Oswald',sans-serif;font-size:1rem;text-transform:uppercase;
+  letter-spacing:3px;text-decoration:none;transition:var(--transition);cursor:pointer;background:transparent;
+}
+.hero-cta:hover{background:var(--wc-gold);color:var(--wc-dark);box-shadow:var(--gold-glow);transform:scale(1.04);}
+
+.scroll-arrow{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite;font-size:1.4rem;color:var(--wc-gold);cursor:pointer;z-index:3;}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0);}40%{transform:translateX(-50%) translateY(-12px);}60%{transform:translateX(-50%) translateY(-5px);}}
+
+/* ══════════════════════════════════════════════════════════════
+   TICKER
+   ══════════════════════════════════════════════════════════════ */
+.ticker-wrap{background:var(--wc-gold);color:var(--wc-dark);padding:11px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:5;}
+.ticker{display:inline-block;animation:scroll 50s linear infinite;font-family:'Oswald',sans-serif;font-size:.92rem;letter-spacing:1px;text-transform:uppercase;}
+.ticker span{padding:0 44px;}
+@keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ══════════════════════════════════════════════════════════════
+   NAV
+   ══════════════════════════════════════════════════════════════ */
+nav{position:sticky;top:0;z-index:200;background:rgba(15,15,30,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.25);}
+nav ul{display:flex;justify-content:center;list-style:none;flex-wrap:wrap;max-width:1200px;margin:0 auto;}
+nav a{display:block;padding:15px 20px;color:#fff;text-decoration:none;font-family:'Oswald',sans-serif;font-size:.88rem;text-transform:uppercase;letter-spacing:2px;transition:var(--transition);position:relative;}
+nav a:hover,nav a.active{color:var(--wc-gold);}
+nav a::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--wc-gold);transition:var(--transition);transform:translateX(-50%);}
+nav a:hover::after,nav a.active::after{width:70%;}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION TITLES
+   ══════════════════════════════════════════════════════════════ */
+section{padding:90px 24px;}
+.s-title{
+  font-family:'Oswald',sans-serif;font-size:clamp(2rem,5vw,3rem);text-transform:uppercase;text-align:center;
+  background:linear-gradient(135deg,#fff 30%,var(--wc-gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:.4rem;letter-spacing:2px;
+}
+.s-sub{text-align:center;color:var(--wc-muted);margin-bottom:3rem;font-size:1.05rem;max-width:640px;margin-left:auto;margin-right:auto;}
+
+/* ══════════════════════════════════════════════════════════════
+   CARD BASE (glassmorphism)
+   ══════════════════════════════════════════════════════════════ */
+.card{
+  background:var(--wc-glass);border:1px solid var(--wc-card-border);border-radius:var(--radius);
+  transition:var(--transition);backdrop-filter:blur(6px);
+}
+.card:hover{border-color:rgba(212,175,55,.35);transform:translateY(-5px);box-shadow:0 10px 36px rgba(0,0,0,.4),var(--gold-glow);}
+
+/* ══════════════════════════════════════════════════════════════
+   VENUES
+   ══════════════════════════════════════════════════════════════ */
+.filters{display:flex;justify-content:center;gap:10px;margin-bottom:2.5rem;flex-wrap:wrap;}
+.fbtn{
+  padding:9px 22px;border:2px solid rgba(255,255,255,.15);background:transparent;color:#fff;
+  font-family:'Oswald',sans-serif;font-size:.88rem;text-transform:uppercase;letter-spacing:1px;
+  border-radius:50px;cursor:pointer;transition:var(--transition);
+}
+.fbtn:hover,.fbtn.on{border-color:var(--wc-gold);background:var(--wc-gold);color:var(--wc-dark);}
+
+.v-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;max-width:1360px;margin:0 auto;}
+.v-card .v-head{padding:18px 22px 10px;display:flex;justify-content:space-between;align-items:flex-start;}
+.v-card .v-head h3{font-family:'Oswald',sans-serif;font-size:1.2rem;text-transform:uppercase;}
+.badge{padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.badge-usa{background:var(--wc-blue);}.badge-mex{background:var(--wc-green);}.badge-can{background:var(--wc-red);}
+.v-body{padding:0 22px 18px;}
+.v-city{color:var(--wc-gold);font-size:.92rem;margin-bottom:8px;}
+.v-stat{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(255,255,255,.05);font-size:.88rem;}
+.v-stat span:first-child{color:var(--wc-muted);}
+.v-stat span:last-child{font-weight:600;}
+.v-hl{margin-top:8px;padding:9px 13px;background:rgba(212,175,55,.08);border-left:3px solid var(--wc-gold);border-radius:0 8px 8px 0;font-size:.82rem;color:rgba(255,255,255,.75);}
+
+/* ══════════════════════════════════════════════════════════════
+   GROUPS
+   ══════════════════════════════════════════════════════════════ */
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;max-width:1360px;margin:0 auto;}
+.g-card{padding:22px;}
+.g-card h3{font-family:'Oswald',sans-serif;font-size:1.3rem;color:var(--wc-gold);margin-bottom:14px;text-transform:uppercase;letter-spacing:2px;}
+.g-team{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.95rem;}
+.g-team:last-child{border:none;}
+.g-flag{font-size:1.5rem;width:32px;text-align:center;}
+
+/* ══════════════════════════════════════════════════════════════
+   BASE CAMPS
+   ══════════════════════════════════════════════════════════════ */
+.search-box{max-width:480px;margin:0 auto 2.2rem;position:relative;}
+.search-box input{
+  width:100%;padding:13px 20px 13px 46px;background:rgba(255,255,255,.07);
+  border:2px solid rgba(255,255,255,.12);border-radius:50px;color:#fff;font-size:.95rem;
+  font-family:'Open Sans',sans-serif;outline:none;transition:var(--transition);
+}
+.search-box input::placeholder{color:rgba(255,255,255,.35);}
+.search-box input:focus{border-color:var(--wc-gold);}
+.search-box .ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:1.1rem;opacity:.45;}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;max-width:1360px;margin:0 auto;}
+.c-card{padding:22px;}
+.c-card h3{font-family:'Oswald',sans-serif;font-size:1.15rem;display:flex;align-items:center;gap:8px;}
+.c-card h3 .grp{font-size:.75rem;color:var(--wc-muted);font-weight:400;}
+.c-loc{color:var(--wc-gold);font-size:.88rem;margin:4px 0 8px;}
+.c-det{font-size:.82rem;color:rgba(255,255,255,.6);padding:3px 0;}
+.c-det strong{color:rgba(255,255,255,.82);}
+
+/* ══════════════════════════════════════════════════════════════
+   PERSONALITY QUIZ
+   ══════════════════════════════════════════════════════════════ */
+#quiz{background:linear-gradient(135deg,rgba(0,48,135,.25),rgba(138,21,56,.25),rgba(0,104,71,.15));border-radius:24px;margin:0 auto;max-width:1360px;}
+.quiz-wrap{max-width:720px;margin:0 auto;}
+
+/* progress bar */
+.q-progress{height:6px;background:rgba(255,255,255,.1);border-radius:3px;margin-bottom:2.2rem;overflow:hidden;}
+.q-progress-fill{height:100%;background:linear-gradient(90deg,var(--wc-gold),#f0c040);border-radius:3px;transition:width .5s ease;width:0%;}
+
+.q-num{font-family:'Oswald',sans-serif;color:var(--wc-gold);text-transform:uppercase;letter-spacing:3px;font-size:.85rem;margin-bottom:.5rem;}
+.q-text{font-family:'Oswald',sans-serif;font-size:clamp(1.3rem,3vw,1.7rem);margin-bottom:1.6rem;line-height:1.35;}
+
+.q-options{display:flex;flex-direction:column;gap:11px;}
+.q-opt{
+  padding:15px 20px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);
+  border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);font-size:.95rem;
+  color:#fff;text-align:left;font-family:'Open Sans',sans-serif;
+}
+.q-opt:hover{border-color:var(--wc-gold);background:rgba(212,175,55,.08);}
+.q-opt.picked{border-color:var(--wc-gold);background:rgba(212,175,55,.18);font-weight:600;}
+
+/* Quiz results */
+.qr{text-align:center;display:none;}
+.qr.show{display:block;animation:fadeUp .6s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+.qr-flag{font-size:5rem;margin-bottom:.5rem;}
+.qr-label{font-family:'Oswald',sans-serif;font-size:.9rem;color:var(--wc-gold);text-transform:uppercase;letter-spacing:4px;margin-bottom:.3rem;}
+.qr-team{font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);text-transform:uppercase;letter-spacing:3px;margin-bottom:.6rem;
+  background:linear-gradient(135deg,#fff,var(--wc-gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.qr-why{max-width:520px;margin:0 auto 1.5rem;color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.55;}
+.qr-rarity{color:var(--wc-gold);font-size:.85rem;margin-bottom:2rem;font-style:italic;}
+
+/* top 3 cards */
+.qr-top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:2.5rem;}
+.qr-match{padding:18px;text-align:center;}
+.qr-match .rank{font-family:'Oswald',sans-serif;color:var(--wc-gold);font-size:.8rem;text-transform:uppercase;letter-spacing:2px;}
+.qr-match .mflag{font-size:2.4rem;margin:6px 0;}
+.qr-match .mname{font-family:'Oswald',sans-serif;font-size:1.1rem;text-transform:uppercase;}
+.qr-match .mscore{font-size:.78rem;color:var(--wc-muted);margin-top:4px;}
+
+/* profile card */
+.qr-profile{text-align:left;padding:28px;margin-bottom:2rem;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.2);border-radius:var(--radius);}
+.qr-profile h4{font-family:'Oswald',sans-serif;font-size:1.2rem;text-transform:uppercase;color:var(--wc-gold);margin-bottom:14px;letter-spacing:1px;}
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;}
+.pr-item{font-size:.88rem;}
+.pr-item .pr-label{color:var(--wc-muted);font-size:.76rem;text-transform:uppercase;letter-spacing:1px;}
+.pr-item .pr-val{font-weight:600;margin-top:1px;}
+.pr-strengths{margin-top:12px;grid-column:1/-1;}
+.pr-strengths span{display:inline-block;padding:4px 12px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.2);border-radius:20px;font-size:.78rem;margin:3px 4px 3px 0;color:var(--wc-gold);}
+.pr-insight{margin-top:14px;grid-column:1/-1;padding:12px 16px;background:rgba(255,255,255,.04);border-left:3px solid var(--wc-gold);border-radius:0 8px 8px 0;font-size:.85rem;color:rgba(255,255,255,.72);line-height:1.5;}
+.pr-fun{margin-top:10px;grid-column:1/-1;font-size:.84rem;color:rgba(255,255,255,.55);font-style:italic;}
+
+/* share */
+.share-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.share-btn{
+  padding:10px 22px;border-radius:50px;border:2px solid rgba(255,255,255,.15);background:transparent;
+  color:#fff;font-family:'Oswald',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:1px;
+  cursor:pointer;transition:var(--transition);
+}
+.share-btn:hover{border-color:var(--wc-gold);background:var(--wc-gold);color:var(--wc-dark);}
+.share-btn .copied{display:none;}
+
+.qr-restart{
+  display:inline-block;padding:13px 40px;background:var(--wc-gold);color:var(--wc-dark);border:none;border-radius:50px;
+  font-family:'Oswald',sans-serif;font-size:1rem;text-transform:uppercase;letter-spacing:2px;cursor:pointer;transition:var(--transition);
+}
+.qr-restart:hover{transform:scale(1.05);box-shadow:var(--gold-glow);}
+
+/* ══════════════════════════════════════════════════════════════
+   TEAM EXPLORER
+   ══════════════════════════════════════════════════════════════ */
+.te-filters{display:flex;justify-content:center;gap:10px;margin-bottom:2rem;flex-wrap:wrap;}
+.te-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;max-width:1360px;margin:0 auto;}
+.te-card{
+  padding:16px;text-align:center;cursor:pointer;
+}
+.te-card .te-flag{font-size:2rem;margin-bottom:4px;}
+.te-card .te-name{font-family:'Oswald',sans-serif;font-size:.88rem;text-transform:uppercase;letter-spacing:1px;}
+.te-card .te-style{font-size:.72rem;color:var(--wc-muted);margin-top:3px;}
+
+/* ══════════════════════════════════════════════════════════════
+   COMPARE
+   ══════════════════════════════════════════════════════════════ */
+.cmp-selectors{display:flex;justify-content:center;align-items:center;gap:16px;margin-bottom:2.5rem;flex-wrap:wrap;}
+.cmp-select{
+  padding:10px 16px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:var(--radius-sm);
+  color:#fff;font-family:'Open Sans',sans-serif;font-size:.92rem;min-width:180px;outline:none;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+}
+.cmp-select:focus{border-color:var(--wc-gold);}
+.cmp-select option{background:var(--wc-dark);color:#fff;}
+.cmp-vs{font-family:'Oswald',sans-serif;font-size:1.4rem;color:var(--wc-gold);}
+.cmp-result{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto;}
+.cmp-team{padding:24px;text-align:center;}
+.cmp-team .cmpf{font-size:3rem;margin-bottom:6px;}
+.cmp-team .cmpn{font-family:'Oswald',sans-serif;font-size:1.3rem;text-transform:uppercase;margin-bottom:12px;}
+.cmp-bar-wrap{margin:8px 0;}
+.cmp-bar-label{display:flex;justify-content:space-between;font-size:.75rem;color:var(--wc-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.cmp-bar{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+.cmp-bar-fill{height:100%;border-radius:4px;transition:width .6s ease;}
+.cmp-bar-fill.gold{background:var(--wc-gold);}
+.cmp-bar-fill.blue{background:var(--wc-blue);}
+.cmp-traits{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px;}
+.cmp-traits span{padding:3px 10px;background:rgba(212,175,55,.1);border-radius:20px;font-size:.72rem;color:var(--wc-gold);}
+
+/* ══════════════════════════════════════════════════════════════
+   DID YOU KNOW
+   ══════════════════════════════════════════════════════════════ */
+.dyk-box{max-width:700px;margin:0 auto;text-align:center;padding:36px;background:var(--wc-glass);border:1px solid var(--wc-card-border);border-radius:var(--radius);}
+.dyk-icon{font-size:2.4rem;margin-bottom:.8rem;}
+.dyk-text{font-size:1.1rem;line-height:1.6;margin-bottom:1.5rem;min-height:60px;}
+.dyk-btn{
+  padding:10px 30px;border:2px solid var(--wc-gold);background:transparent;color:var(--wc-gold);
+  font-family:'Oswald',sans-serif;font-size:.9rem;text-transform:uppercase;letter-spacing:2px;
+  border-radius:50px;cursor:pointer;transition:var(--transition);
+}
+.dyk-btn:hover{background:var(--wc-gold);color:var(--wc-dark);}
+
+/* ══════════════════════════════════════════════════════════════
+   MODAL
+   ══════════════════════════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:500;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:linear-gradient(145deg,#1a1a30,#12122a);border:1px solid rgba(212,175,55,.2);
+  border-radius:var(--radius);max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:32px;
+  position:relative;animation:fadeUp .4s ease;
+}
+.modal-close{
+  position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;
+  opacity:.6;transition:var(--transition);
+}
+.modal-close:hover{opacity:1;color:var(--wc-gold);}
+.modal h3{font-family:'Oswald',sans-serif;font-size:1.6rem;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:10px;}
+.modal .m-style{color:var(--wc-gold);font-size:.9rem;margin-bottom:14px;}
+.modal .m-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem;}
+.modal .m-row span:first-child{color:var(--wc-muted);}
+.modal .m-strengths{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px;}
+.modal .m-strengths span{padding:4px 12px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.18);border-radius:20px;font-size:.76rem;color:var(--wc-gold);}
+.modal .m-insight{margin-top:14px;padding:12px;background:rgba(255,255,255,.04);border-left:3px solid var(--wc-gold);border-radius:0 8px 8px 0;font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.5;}
+.modal .m-fun{margin-top:10px;font-size:.84rem;color:rgba(255,255,255,.5);font-style:italic;}
+
+/* ══════════════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════════════ */
+footer{text-align:center;padding:44px 24px;border-top:1px solid rgba(255,255,255,.06);color:var(--wc-muted);font-size:.84rem;}
+footer .ff{font-size:1.8rem;margin-bottom:10px;letter-spacing:6px;}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  nav a{padding:11px 12px;font-size:.78rem;letter-spacing:1px;}
+  .v-grid,.c-grid{grid-template-columns:1fr;}
+  .g-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+  .te-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));}
+  .cmp-result{grid-template-columns:1fr;}
+  .pr-grid{grid-template-columns:1fr;}
+  section{padding:60px 16px;}
+  .qr-top3{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     HTML STRUCTURE
+     ══════════════════════════════════════════════════════════════ -->
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg-ring"></div>
+  <div class="hero-bg-ring"></div>
+  <div class="hero-bg-ring"></div>
+  <div id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-flags">🇺🇸 🇲🇽 🇨🇦</div>
+    <h1>World Cup 2026</h1>
+    <p class="tagline">The Ultimate Fan Guide</p>
+    <p class="meta"><span>June 11 – July 19</span> · <span>48 Teams</span> · <span>16 Stadiums</span> · <span>104 Matches</span></p>
+    <div class="countdown" id="countdown"></div>
+    <button class="hero-cta" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Find Your Team →</button>
+  </div>
+  <div class="scroll-arrow" onclick="document.getElementById('venues').scrollIntoView({behavior:'smooth'})">&#9660;</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>First-ever 48-team World Cup</span><span>3 Host Nations: USA · Mexico · Canada</span><span>Estadio Azteca hosts its 3rd World Cup</span><span>Final at MetLife Stadium · July 19</span><span>104 matches across 39 days</span><span>Opening match: Mexico at Estadio Azteca · June 11</span><span>Kansas City: base camp capital with 4 teams</span><span>16 stadiums · 16 cities</span>
+    <span>First-ever 48-team World Cup</span><span>3 Host Nations: USA · Mexico · Canada</span><span>Estadio Azteca hosts its 3rd World Cup</span><span>Final at MetLife Stadium · July 19</span><span>104 matches across 39 days</span><span>Opening match: Mexico at Estadio Azteca · June 11</span><span>Kansas City: base camp capital with 4 teams</span><span>16 stadiums · 16 cities</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <ul>
+    <li><a href="#venues">Venues</a></li>
+    <li><a href="#groups">Groups</a></li>
+    <li><a href="#camps">Base Camps</a></li>
+    <li><a href="#quiz">Your Team</a></li>
+    <li><a href="#explorer">Explorer</a></li>
+    <li><a href="#compare">Compare</a></li>
+    <li><a href="#dyk">Fun Facts</a></li>
+  </ul>
+</nav>
+
+<!-- VENUES -->
+<section id="venues">
+  <div class="container">
+    <h2 class="s-title reveal">The Stadiums</h2>
+    <p class="s-sub reveal">16 world-class venues across 3 nations</p>
+    <div class="filters reveal" id="venueFilters"></div>
+    <div class="v-grid" id="venuesGrid"></div>
+  </div>
+</section>
+
+<!-- GROUPS -->
+<section id="groups">
+  <div class="container">
+    <h2 class="s-title reveal">The Draw</h2>
+    <p class="s-sub reveal">48 teams · 12 groups · The road to glory starts here</p>
+    <div class="g-grid" id="groupsGrid"></div>
+  </div>
+</section>
+
+<!-- BASE CAMPS -->
+<section id="camps">
+  <div class="container">
+    <h2 class="s-title reveal">Team Base Camps</h2>
+    <p class="s-sub reveal">Where the world's best call home during the tournament</p>
+    <div class="search-box reveal"><span class="ico">&#128269;</span><input type="text" placeholder="Search team or city..." oninput="filterCamps(this.value)"></div>
+    <div class="c-grid" id="campsGrid"></div>
+  </div>
+</section>
+
+<!-- PERSONALITY QUIZ -->
+<section id="quiz">
+  <h2 class="s-title">Which 2026 World Cup Team Are You?</h2>
+  <p class="s-sub">7 questions. Your football soul, revealed.</p>
+  <div class="quiz-wrap">
+    <div id="quizLive">
+      <div class="q-progress"><div class="q-progress-fill" id="qBar"></div></div>
+      <div id="qContent"></div>
+    </div>
+    <div class="qr" id="quizResult"></div>
+  </div>
+</section>
+
+<!-- TEAM EXPLORER -->
+<section id="explorer">
+  <div class="container">
+    <h2 class="s-title reveal">Team Style Explorer</h2>
+    <p class="s-sub reveal">Browse all 48 teams by identity — click any team for a full profile</p>
+    <div class="te-filters reveal" id="teFilters"></div>
+    <div class="te-grid" id="teGrid"></div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare">
+  <div class="container">
+    <h2 class="s-title reveal">Compare Two Teams</h2>
+    <p class="s-sub reveal">Head-to-head trait breakdown</p>
+    <div class="cmp-selectors reveal">
+      <select class="cmp-select" id="cmpA" onchange="renderCompare()"></select>
+      <span class="cmp-vs">VS</span>
+      <select class="cmp-select" id="cmpB" onchange="renderCompare()"></select>
+    </div>
+    <div class="cmp-result" id="cmpResult"></div>
+  </div>
+</section>
+
+<!-- DID YOU KNOW -->
+<section id="dyk">
+  <div class="container">
+    <h2 class="s-title reveal">Did You Know?</h2>
+    <p class="s-sub reveal">Random World Cup trivia — hit the button for more</p>
+    <div class="dyk-box reveal">
+      <div class="dyk-icon">⚽</div>
+      <div class="dyk-text" id="dykText"></div>
+      <button class="dyk-btn" onclick="newFact()">Another One</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ff">🇺🇸 ⚽ 🇲🇽 ⚽ 🇨🇦</div>
+  <p>The Ultimate World Cup 2026 Fan Guide &bull; Built with passion for the beautiful game</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     JAVASCRIPT — DATA
+     ══════════════════════════════════════════════════════════════ -->
+<script>
+// ─── Venues ───
+const venues=[
+{name:"MetLife Stadium",fifa:"New York New Jersey Stadium",city:"East Rutherford, NJ",co:"usa",cap:"82,500",hl:"Hosts the 2026 World Cup Final on July 19",ic:"🏟️"},
+{name:"AT&T Stadium",fifa:"Dallas Stadium",city:"Arlington, TX",co:"usa",cap:"94,000",hl:"Largest capacity venue in the tournament",ic:"🤠"},
+{name:"Estadio Azteca",fifa:"Estadio Ciudad de Mexico",city:"Mexico City",co:"mex",cap:"87,500",hl:"First stadium to host 3 World Cups (1970, 1986, 2026)",ic:"🇲🇽"},
+{name:"Arrowhead Stadium",fifa:"Kansas City Stadium",city:"Kansas City, MO",co:"usa",cap:"76,000",hl:"Home to 4 team base camps nearby",ic:"⚡"},
+{name:"Mercedes-Benz Stadium",fifa:"Atlanta Stadium",city:"Atlanta, GA",co:"usa",cap:"75,000",hl:"Retractable roof with iconic oculus design",ic:"🍑"},
+{name:"SoFi Stadium",fifa:"Los Angeles Stadium",city:"Inglewood, CA",co:"usa",cap:"70,000",hl:"State-of-the-art venue, opened 2020",ic:"🌴"},
+{name:"Levi's Stadium",fifa:"San Francisco Bay Area Stadium",city:"Santa Clara, CA",co:"usa",cap:"70,909",hl:"Silicon Valley's premier sports venue",ic:"🌉"},
+{name:"NRG Stadium",fifa:"Houston Stadium",city:"Houston, TX",co:"usa",cap:"72,000",hl:"Fully retractable roof for Texas heat",ic:"🚀"},
+{name:"Lincoln Financial Field",fifa:"Philadelphia Stadium",city:"Philadelphia, PA",co:"usa",cap:"69,328",hl:"City of Brotherly Love hosts the beautiful game",ic:"🔔"},
+{name:"Lumen Field",fifa:"Seattle Stadium",city:"Seattle, WA",co:"usa",cap:"69,000",hl:"Known for its incredible atmosphere",ic:"☔"},
+{name:"Hard Rock Stadium",fifa:"Miami Stadium",city:"Miami Gardens, FL",co:"usa",cap:"65,000",hl:"Tropical venue with partial canopy roof",ic:"🌊"},
+{name:"Gillette Stadium",fifa:"Boston Stadium",city:"Foxborough, MA",co:"usa",cap:"64,628",hl:"New England's home for World Cup football",ic:"🦞"},
+{name:"Estadio BBVA",fifa:"Monterrey Stadium",city:"Guadalupe, Nuevo Leon",co:"mex",cap:"53,500",hl:"Mountain backdrop in northern Mexico",ic:"🏔️"},
+{name:"Estadio Akron",fifa:"Guadalajara Stadium",city:"Guadalajara, Jalisco",co:"mex",cap:"53,500",hl:"Home of Club Deportivo Guadalajara",ic:"🌮"},
+{name:"BC Place",fifa:"Vancouver Stadium",city:"Vancouver, BC",co:"can",cap:"54,000",hl:"Retractable roof with stunning mountain views",ic:"🏔️"},
+{name:"BMO Field",fifa:"Toronto Stadium",city:"Toronto, ON",co:"can",cap:"45,000",hl:"Expanded for the World Cup — smallest venue",ic:"🍁"}
+];
+
+// ─── Groups ───
+const groups=[
+{n:"A",teams:[{name:"Mexico",f:"🇲🇽"},{name:"South Korea",f:"🇰🇷"},{name:"South Africa",f:"🇿🇦"},{name:"Czechia",f:"🇨🇿"}]},
+{n:"B",teams:[{name:"Canada",f:"🇨🇦"},{name:"Switzerland",f:"🇨🇭"},{name:"Qatar",f:"🇶🇦"},{name:"Bosnia & Herzegovina",f:"🇧🇦"}]},
+{n:"C",teams:[{name:"Brazil",f:"🇧🇷"},{name:"Morocco",f:"🇲🇦"},{name:"Haiti",f:"🇭🇹"},{name:"Scotland",f:"🏴󠁧󠁢󠁳󠁣󠁴󠁿"}]},
+{n:"D",teams:[{name:"USA",f:"🇺🇸"},{name:"Australia",f:"🇦🇺"},{name:"Paraguay",f:"🇵🇾"},{name:"Turkiye",f:"🇹🇷"}]},
+{n:"E",teams:[{name:"Germany",f:"🇩🇪"},{name:"Ivory Coast",f:"🇨🇮"},{name:"Ecuador",f:"🇪🇨"},{name:"Curacao",f:"🇨🇼"}]},
+{n:"F",teams:[{name:"Netherlands",f:"🇳🇱"},{name:"Sweden",f:"🇸🇪"},{name:"Tunisia",f:"🇹🇳"},{name:"Japan",f:"🇯🇵"}]},
+{n:"G",teams:[{name:"Belgium",f:"🇧🇪"},{name:"Egypt",f:"🇪🇬"},{name:"Iran",f:"🇮🇷"},{name:"New Zealand",f:"🇳🇿"}]},
+{n:"H",teams:[{name:"Spain",f:"🇪🇸"},{name:"Cape Verde",f:"🇨🇻"},{name:"Saudi Arabia",f:"🇸🇦"},{name:"Uruguay",f:"🇺🇾"}]},
+{n:"I",teams:[{name:"France",f:"🇫🇷"},{name:"Senegal",f:"🇸🇳"},{name:"Iraq",f:"🇮🇶"},{name:"Norway",f:"🇳🇴"}]},
+{n:"J",teams:[{name:"Argentina",f:"🇦🇷"},{name:"Algeria",f:"🇩🇿"},{name:"Austria",f:"🇦🇹"},{name:"Jordan",f:"🇯🇴"}]},
+{n:"K",teams:[{name:"Portugal",f:"🇵🇹"},{name:"DR Congo",f:"🇨🇩"},{name:"Uzbekistan",f:"🇺🇿"},{name:"Colombia",f:"🇨🇴"}]},
+{n:"L",teams:[{name:"England",f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},{name:"Croatia",f:"🇭🇷"},{name:"Ghana",f:"🇬🇭"},{name:"Panama",f:"🇵🇦"}]}
+];
+
+// ─── Base Camps ───
+const camps=[
+{team:"Argentina",f:"🇦🇷",city:"Kansas City, KS",hotel:"TBA",train:"Kansas City area facility",g:"J"},
+{team:"England",f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",city:"Kansas City, MO",hotel:"The Inn at Meadowbrook",train:"Swope Soccer Village",g:"L"},
+{team:"Netherlands",f:"🇳🇱",city:"Kansas City, MO",hotel:"TBA",train:"Kansas City area facility",g:"F"},
+{team:"Algeria",f:"🇩🇿",city:"Lawrence, KS",hotel:"TBA",train:"Lawrence area facility",g:"J"},
+{team:"USA",f:"🇺🇸",city:"Irvine, CA",hotel:"TBA",train:"Great Park Championship Soccer Stadium",g:"D"},
+{team:"Brazil",f:"🇧🇷",city:"Basking Ridge, NJ",hotel:"The Ridge Hotel",train:"Columbia Park Training Center",g:"C"},
+{team:"France",f:"🇫🇷",city:"Boston, MA",hotel:"Four Seasons Downtown",train:"Babson College, Wellesley",g:"I"},
+{team:"Germany",f:"🇩🇪",city:"Winston-Salem, NC",hotel:"The Graylyn Estate",train:"Wake Forest Spry Soccer Stadium",g:"E"},
+{team:"Spain",f:"🇪🇸",city:"Chattanooga, TN",hotel:"Embassy Suites Downtown",train:"Baylor School",g:"H"},
+{team:"Switzerland",f:"🇨🇭",city:"San Diego, CA",hotel:"Fairmont Grand Del Mar",train:"San Diego Jewish Academy",g:"B"},
+{team:"Uruguay",f:"🇺🇾",city:"Playa del Carmen, MX",hotel:"Fairmont Mayakoba",train:"Mayakoba Training Centre",g:"H"},
+{team:"New Zealand",f:"🇳🇿",city:"San Diego, CA",hotel:"Near campus hotel",train:"Univ. of San Diego Torero Stadium",g:"G"},
+{team:"Iran",f:"🇮🇷",city:"Tucson, AZ",hotel:"TBA",train:"Kino Sports Complex",g:"G"},
+{team:"Japan",f:"🇯🇵",city:"Nashville, TN",hotel:"TBA",train:"Nashville SC Training Center",g:"F"},
+{team:"South Korea",f:"🇰🇷",city:"Guadalajara, MX",hotel:"TBA",train:"Chivas Verde Valle facility",g:"A"},
+{team:"Czechia",f:"🇨🇿",city:"Mansfield, TX",hotel:"TBA",train:"Mansfield Stadium",g:"A"},
+{team:"Scotland",f:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",city:"Charlotte, NC",hotel:"TBA",train:"Charlotte FC Performance Park",g:"C"},
+{team:"Qatar",f:"🇶🇦",city:"Goleta, CA",hotel:"TBA",train:"Goleta area facility",g:"B"},
+{team:"Austria",f:"🇦🇹",city:"Goleta, CA",hotel:"TBA",train:"Goleta area facility",g:"J"}
+];
+
+// ─── 48 TEAM PROFILES ───
+// Traits: atk, def, flair, disc, star, sys, legacy, under, chaos, ctrl, tech, phys
+// Each 0-10
+const T=[ // sorted alphabetically
+{name:"Algeria",f:"🇩🇿",conf:"CAF",xg:"1.15",scorer:"Riyad Mahrez",style:"Counter-Attacking Flair",
+ traits:{atk:6,def:5,flair:7,disc:4,star:6,sys:4,legacy:3,under:7,chaos:6,ctrl:4,tech:6,phys:6},
+ strengths:["Pace on the break","Set-piece threat","Passionate crowd energy"],
+ insight:"Algeria bring Desert Fox intensity — rapid transitions, fearless on the ball, and a fanbase that generates a home advantage anywhere they play. Expect fireworks in transition.",
+ fun:"Algeria's 2019 AFCON-winning squad went on a 35-match unbeaten run."},
+{name:"Argentina",f:"🇦🇷",conf:"CONMEBOL",xg:"2.35",scorer:"Lionel Messi",style:"Star-Driven Brilliance",
+ traits:{atk:9,def:6,flair:10,disc:6,star:10,sys:6,legacy:10,under:1,chaos:5,ctrl:7,tech:10,phys:6},
+ strengths:["Generational talent","Big-game mentality","Tactical flexibility"],
+ insight:"The reigning champions built a dynasty around Messi, but the depth behind him — Alvarez, Mac Allister, Fernandez — makes this side more than a one-man show. Clinical in knockouts.",
+ fun:"Argentina have won the World Cup 3 times, all with a number 10 leading the way."},
+{name:"Australia",f:"🇦🇺",conf:"AFC",xg:"1.10",scorer:"Mitchell Duke",style:"Physical Pressing Unit",
+ traits:{atk:4,def:6,flair:3,disc:7,star:3,sys:7,legacy:2,under:8,chaos:5,ctrl:5,tech:4,phys:8},
+ strengths:["Aerial duels","Relentless work rate","Tournament mentality"],
+ insight:"The Socceroos thrive on physicality, structure, and the sheer will to compete. They won't dazzle you technically, but underestimate their pressing intensity at your own risk.",
+ fun:"Australia's 31-0 win over American Samoa in 2001 remains the largest international victory ever."},
+{name:"Austria",f:"🇦🇹",conf:"UEFA",xg:"1.45",scorer:"Marko Arnautovic",style:"Aggressive Pressing System",
+ traits:{atk:6,def:6,flair:4,disc:8,star:4,sys:8,legacy:2,under:6,chaos:4,ctrl:7,tech:5,phys:7},
+ strengths:["High press","Disciplined shape","Counter-press recovery"],
+ insight:"Ralf Rangnick's Austria are the hipster pick — a gegenpressing machine that suffocates opponents in their own half. Tactically fascinating and extremely well drilled.",
+ fun:"Austria reached the World Cup semi-finals in 1934 and 1954 but have struggled since."},
+{name:"Belgium",f:"🇧🇪",conf:"UEFA",xg:"1.65",scorer:"Romelu Lukaku",style:"Transitional Power",
+ traits:{atk:7,def:6,flair:6,disc:6,star:7,sys:6,legacy:5,under:3,chaos:5,ctrl:6,tech:7,phys:7},
+ strengths:["Individual quality","Vertical transitions","Physical midfield"],
+ insight:"Belgium's golden generation is aging into a silver era — still dangerous, still talented, but with a point to prove. The new core around Doku and Onana is electric in transition.",
+ fun:"Belgium hold the record for longest FIFA #1 ranking streak at 5 years (2018-2023)."},
+{name:"Bosnia & Herzegovina",f:"🇧🇦",conf:"UEFA",xg:"1.05",scorer:"Edin Dzeko",style:"Gritty Counter-Punchers",
+ traits:{atk:5,def:6,flair:4,disc:6,star:5,sys:5,legacy:1,under:8,chaos:5,ctrl:5,tech:5,phys:7},
+ strengths:["Target man play","Defensive resilience","Set pieces"],
+ insight:"Bosnia play with the spirit of a nation that cherishes every World Cup appearance. Physical, direct, and anchored by experienced Bosnian league exports across Europe.",
+ fun:"Bosnia qualified for their first-ever World Cup in 2014 — one of football's great underdog stories."},
+{name:"Brazil",f:"🇧🇷",conf:"CONMEBOL",xg:"2.20",scorer:"Vinicius Jr.",style:"Samba Flair & Power",
+ traits:{atk:9,def:5,flair:10,disc:4,star:9,sys:5,legacy:10,under:1,chaos:7,ctrl:5,tech:10,phys:7},
+ strengths:["Individual brilliance","Dribbling artistry","Attacking depth"],
+ insight:"Brazil remain football's most romantic brand — when Vinicius, Rodrygo, and Endrick click, there's no more entertaining team on the planet. The defense? That's always been the question.",
+ fun:"Brazil are the only nation to have played in every World Cup since it began in 1930."},
+{name:"Canada",f:"🇨🇦",conf:"CONCACAF",xg:"1.25",scorer:"Jonathan David",style:"Athletic Modern Press",
+ traits:{atk:6,def:5,flair:5,disc:6,star:5,sys:6,legacy:2,under:7,chaos:5,ctrl:5,tech:5,phys:8},
+ strengths:["Pace in wide areas","Physical midfield","Home crowd energy"],
+ insight:"Canada as co-hosts will ride an enormous wave of support. Alphonso Davies' speed on the left flank is a genuine game-changer, and Jonathan David brings goals from the Ligue 1 proving ground.",
+ fun:"Canada's only previous World Cup was in 1986 — they didn't score a single goal."},
+{name:"Cape Verde",f:"🇨🇻",conf:"CAF",xg:"0.85",scorer:"Ryan Mendes",style:"Island Spirit Fighters",
+ traits:{atk:4,def:6,flair:5,disc:5,star:3,sys:5,legacy:1,under:10,chaos:6,ctrl:4,tech:5,phys:6},
+ strengths:["Team unity","Defensive organization","Surprise factor"],
+ insight:"The smallest nation by population at the World Cup, Cape Verde's qualification is one of football's greatest stories. They defend deep, break fast, and play like every match is a cup final.",
+ fun:"Cape Verde has a population of just 600,000 — smaller than most World Cup stadiums' city populations."},
+{name:"Colombia",f:"🇨🇴",conf:"CONMEBOL",xg:"1.55",scorer:"Luis Diaz",style:"Attacking Rhythm Machine",
+ traits:{atk:8,def:4,flair:8,disc:4,star:7,sys:5,legacy:4,under:4,chaos:7,ctrl:4,tech:8,phys:6},
+ strengths:["Creative playmaking","Passionate energy","Wide play combinations"],
+ insight:"Colombia play with the rhythm of cumbia — flowing, unpredictable, and utterly captivating when in form. Luis Diaz and James Rodriguez represent two generations of Colombian magic.",
+ fun:"Colombia's 5-0 win over Argentina in 2024 World Cup qualifying shocked the football world."},
+{name:"Croatia",f:"🇭🇷",conf:"UEFA",xg:"1.50",scorer:"Andrej Kramaric",style:"Midfield Maestros",
+ traits:{atk:6,def:6,flair:7,disc:7,star:7,sys:7,legacy:6,under:4,chaos:3,ctrl:8,tech:8,phys:5},
+ strengths:["Midfield control","Tournament pedigree","Tactical intelligence"],
+ insight:"Croatia consistently punch above their weight — a nation of 4 million that produces midfielder after midfielder of world-class quality. The post-Modric transition is the story of their 2026.",
+ fun:"Croatia have reached the last 4 in 3 of the last 5 World Cups — utterly remarkable for their size."},
+{name:"Curacao",f:"🇨🇼",conf:"CONCACAF",xg:"0.75",scorer:"Rangelo Janga",style:"Caribbean Pace & Joy",
+ traits:{atk:5,def:4,flair:6,disc:3,star:3,sys:4,legacy:1,under:10,chaos:7,ctrl:3,tech:5,phys:6},
+ strengths:["Speed in attack","Fearless approach","Dutch heritage technique"],
+ insight:"Curacao bring Caribbean joy and Dutch football DNA — technically capable with pace to burn. Their World Cup debut is a celebration, and they'll play without fear.",
+ fun:"Many Curacao players have Dutch-league backgrounds thanks to the island's ties to the Netherlands."},
+{name:"Czechia",f:"🇨🇿",conf:"UEFA",xg:"1.20",scorer:"Patrik Schick",style:"Structured European Core",
+ traits:{atk:5,def:7,flair:4,disc:8,star:5,sys:7,legacy:4,under:5,chaos:3,ctrl:7,tech:6,phys:6},
+ strengths:["Defensive organization","Set-piece quality","Tournament experience"],
+ insight:"Czech football is built on discipline and intelligence. They won't beat you with flair, but their positional play and ability to grind results in knockout games makes them dangerous.",
+ fun:"Patrik Schick's halfway-line goal at Euro 2020 remains one of the greatest tournament goals ever."},
+{name:"DR Congo",f:"🇨🇩",conf:"CAF",xg:"1.10",scorer:"Cedric Bakambu",style:"Athletic African Power",
+ traits:{atk:6,def:5,flair:6,disc:4,star:4,sys:4,legacy:2,under:8,chaos:7,ctrl:4,tech:5,phys:8},
+ strengths:["Explosive athleticism","Defensive intensity","Fan energy"],
+ insight:"DR Congo return to the World Cup stage with raw, explosive talent. Their squad blends Ligue 1 experience with Championship physicality — fast, strong, and hungry to prove a point.",
+ fun:"DR Congo (then Zaire) were the first sub-Saharan African team to play in a World Cup in 1974."},
+{name:"Ecuador",f:"🇪🇨",conf:"CONMEBOL",xg:"1.30",scorer:"Enner Valencia",style:"High-Altitude Warriors",
+ traits:{atk:6,def:6,flair:5,disc:6,star:5,sys:6,legacy:2,under:6,chaos:5,ctrl:5,tech:5,phys:8},
+ strengths:["Physical conditioning","Aerial presence","Home-grown intensity"],
+ insight:"Ecuador's altitude training gives them incredible physical engines. They press, they run, they compete for every ball. Moises Caicedo anchors a midfield that never stops working.",
+ fun:"Ecuador play home qualifiers in Quito at 2,850m altitude — visiting teams often need oxygen tanks."},
+{name:"Egypt",f:"🇪🇬",conf:"CAF",xg:"1.40",scorer:"Mohamed Salah",style:"Salah-Powered Counter Machine",
+ traits:{atk:7,def:6,flair:6,disc:6,star:9,sys:5,legacy:3,under:5,chaos:4,ctrl:6,tech:7,phys:6},
+ strengths:["Mohamed Salah","Defensive discipline","Counter-attacking pace"],
+ insight:"Everything flows through Salah — when he's on, Egypt are a genuine threat to anyone. The supporting cast has improved, but this remains a team built around making their king shine.",
+ fun:"Egypt have won the Africa Cup of Nations 7 times — more than any other country."},
+{name:"England",f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",conf:"UEFA",xg:"1.85",scorer:"Harry Kane",style:"Possession-Based Pragmatism",
+ traits:{atk:7,def:7,flair:6,disc:7,star:8,sys:7,legacy:8,under:2,chaos:3,ctrl:7,tech:7,phys:7},
+ strengths:["Squad depth","Set-piece mastery","Tournament know-how"],
+ insight:"England have the deepest squad in world football — Premier League stars at every position. The perennial question: can they convert talent into a trophy on the biggest stage?",
+ fun:"England's only World Cup win came in 1966, at home — making 2026 their longest drought at 60 years."},
+{name:"France",f:"🇫🇷",conf:"UEFA",xg:"2.10",scorer:"Kylian Mbappe",style:"Complete Football Machine",
+ traits:{atk:9,def:7,flair:8,disc:7,star:10,sys:7,legacy:9,under:1,chaos:4,ctrl:7,tech:9,phys:8},
+ strengths:["Mbappe's explosiveness","Physical midfield","Defensive depth"],
+ insight:"France have been in 4 of the last 6 World Cup finals. Mbappe is the fastest player in world football, and the blend of African-heritage athletes gives France unmatched athletic depth.",
+ fun:"France became the first team since Brazil in 1962 to win the World Cup with a hat-trick in the final (Mbappe, 2022)."},
+{name:"Germany",f:"🇩🇪",conf:"UEFA",xg:"1.80",scorer:"Kai Havertz",style:"Systematic Pressing Machine",
+ traits:{atk:7,def:7,flair:5,disc:8,star:6,sys:9,legacy:9,under:2,chaos:3,ctrl:8,tech:7,phys:7},
+ strengths:["Tactical discipline","Youth development","Tournament DNA"],
+ insight:"Germany are in rebuild mode — but a German rebuild is still world-class. Nagelsmann's pressing system and the emergence of Wirtz and Musiala gives them a creative edge they haven't had in years.",
+ fun:"Germany have reached at least the semi-finals in 13 of 20 World Cups — the most consistent team in history."},
+{name:"Ghana",f:"🇬🇭",conf:"CAF",xg:"1.10",scorer:"Mohammed Kudus",style:"Explosive Talent Pool",
+ traits:{atk:6,def:4,flair:7,disc:4,star:6,sys:4,legacy:3,under:6,chaos:7,ctrl:4,tech:6,phys:8},
+ strengths:["Raw athleticism","Mohammed Kudus","Fearless attacking"],
+ insight:"Ghana's squad is a diaspora story — talent from Premier League, Bundesliga, and Eredivisie converging. When Kudus is in the mood, he's unplayable. Chaotic but electrifying.",
+ fun:"Ghana's penalty shootout heartbreak against Uruguay in 2010 remains one of the World Cup's most dramatic moments."},
+{name:"Haiti",f:"🇭🇹",conf:"CONCACAF",xg:"0.70",scorer:"Duckens Nazon",style:"Caribbean Heart & Hustle",
+ traits:{atk:4,def:5,flair:5,disc:4,star:2,sys:4,legacy:1,under:10,chaos:7,ctrl:3,tech:4,phys:6},
+ strengths:["Never-say-die spirit","Pace","Historic pride"],
+ insight:"Haiti return to the World Cup for the first time since 1974. This squad carries the hopes of an entire nation — expect emotion, effort, and moments of pure Caribbean magic.",
+ fun:"Haiti's Emmanuel Sanon scored against Italy in 1974, ending the Italian goalkeeper's record of 1,142 minutes without conceding."},
+{name:"Iran",f:"🇮🇷",conf:"AFC",xg:"1.15",scorer:"Mehdi Taremi",style:"Organized Counter-Attackers",
+ traits:{atk:5,def:7,flair:4,disc:7,star:5,sys:6,legacy:3,under:6,chaos:4,ctrl:6,tech:5,phys:6},
+ strengths:["Defensive solidity","Set-piece delivery","Experienced spine"],
+ insight:"Iran's defensive record in qualification is always impressive. They sit deep, frustrate, and strike on the counter with Taremi providing the clinical finishing up front.",
+ fun:"Iran once went 7 World Cup matches without a win (1978-2018) before beating Morocco in 2018."},
+{name:"Iraq",f:"🇮🇶",conf:"AFC",xg:"0.95",scorer:"Aymen Hussein",style:"Passionate Underdogs",
+ traits:{atk:5,def:5,flair:5,disc:5,star:4,sys:5,legacy:2,under:8,chaos:6,ctrl:4,tech:5,phys:6},
+ strengths:["National pride","Midfield tenacity","Gulf Cup pedigree"],
+ insight:"Iraq's qualification is a triumph of spirit over circumstance. Their Asian Cup performances showed a team with genuine tactical ideas and a midfield that can compete with anyone.",
+ fun:"Iraq won the 2007 Asian Cup during active conflict at home — one of sport's most inspiring stories."},
+{name:"Ivory Coast",f:"🇨🇮",conf:"CAF",xg:"1.35",scorer:"Sebastien Haller",style:"West African Flair Power",
+ traits:{atk:7,def:5,flair:7,disc:5,star:6,sys:5,legacy:3,under:5,chaos:6,ctrl:5,tech:7,phys:8},
+ strengths:["Physical dominance","Creative wide play","AFCON champion mentality"],
+ insight:"The reigning AFCON champions bring fearless energy and immense physical tools. Their squad is stacked with Premier League and Ligue 1 talent — technically gifted and powerful.",
+ fun:"Ivory Coast won the 2024 AFCON as hosts after being knocked out in the group stage, then coming back through the losers' bracket."},
+{name:"Japan",f:"🇯🇵",conf:"AFC",xg:"1.50",scorer:"Takefusa Kubo",style:"Technical Pressing Machine",
+ traits:{atk:7,def:6,flair:6,disc:8,star:5,sys:8,legacy:3,under:5,chaos:3,ctrl:7,tech:8,phys:5},
+ strengths:["Pressing intensity","Technical precision","Tactical discipline"],
+ insight:"Japan have quietly become one of the best-coached teams in world football. Their pressing is elite, their passing is metronomic, and their ability to beat big teams is no longer a surprise.",
+ fun:"Japan have beaten Germany and Spain in consecutive World Cup group stages — both times coming from behind."},
+{name:"Jordan",f:"🇯🇴",conf:"AFC",xg:"0.85",scorer:"Mousa Al-Tamari",style:"Organized Underdog Machine",
+ traits:{atk:4,def:7,flair:4,disc:7,star:3,sys:6,legacy:1,under:9,chaos:4,ctrl:6,tech:4,phys:6},
+ strengths:["Defensive shape","Team organization","Asian Cup momentum"],
+ insight:"Jordan shocked the football world by reaching the 2024 Asian Cup final. They defend with discipline and pride, and their World Cup debut will be powered by pure national emotion.",
+ fun:"Jordan have never participated in a FIFA World Cup before — 2026 is their historic debut."},
+{name:"Mexico",f:"🇲🇽",conf:"CONCACAF",xg:"1.40",scorer:"Santiago Gimenez",style:"Passionate Technical Play",
+ traits:{atk:6,def:5,flair:7,disc:5,star:6,sys:6,legacy:6,under:4,chaos:5,ctrl:6,tech:7,phys:5},
+ strengths:["Home crowd advantage","Technical midfield","Tournament tradition"],
+ insight:"As co-hosts, Mexico carry enormous pressure to break their Round of 16 curse. The atmosphere at the Azteca will be unlike anything in the tournament — pure football obsession.",
+ fun:"Mexico have been eliminated in the Round of 16 in 7 consecutive World Cups (1994-2022). Can they break the curse at home?"},
+{name:"Morocco",f:"🇲🇦",conf:"CAF",xg:"1.35",scorer:"Youssef En-Nesyri",style:"Organized African Powerhouse",
+ traits:{atk:6,def:8,flair:6,disc:7,star:6,sys:7,legacy:4,under:5,chaos:4,ctrl:7,tech:7,phys:7},
+ strengths:["Defensive steel","Fan energy","Tactical flexibility"],
+ insight:"Morocco's 2022 World Cup semi-final run was no fluke — this is a genuinely well-organized, defensively excellent side with European-league quality throughout. 2030 World Cup co-hosts in waiting.",
+ fun:"Morocco became the first African and Arab nation to reach a World Cup semi-final in 2022."},
+{name:"Netherlands",f:"🇳🇱",conf:"UEFA",xg:"1.75",scorer:"Cody Gakpo",style:"Total Football Evolution",
+ traits:{atk:7,def:6,flair:7,disc:6,star:7,sys:7,legacy:7,under:3,chaos:4,ctrl:7,tech:8,phys:6},
+ strengths:["Positional play","Youth academy pipeline","Tactical heritage"],
+ insight:"The Dutch DNA runs deep — positional play, building from the back, and an almost philosophical approach to the game. Gakpo and the Ajax/PSV pipeline keep the Oranje machine humming.",
+ fun:"The Netherlands have reached 3 World Cup finals (1974, 1978, 2010) but have never won the tournament."},
+{name:"New Zealand",f:"🇳🇿",conf:"OFC",xg:"0.80",scorer:"Chris Wood",style:"Physical Battlers",
+ traits:{atk:4,def:6,flair:3,disc:7,star:4,sys:5,legacy:1,under:9,chaos:4,ctrl:5,tech:4,phys:8},
+ strengths:["Aerial dominance","Set-piece quality","Never-quit attitude"],
+ insight:"The All Whites bring rugby-level physicality to the World Cup. Chris Wood provides a genuine Premier League target, and their qualification journey through OFC was utterly dominant.",
+ fun:"New Zealand are unbeaten in World Cup finals history — they drew all 3 matches at the 2010 World Cup."},
+{name:"Norway",f:"🇳🇴",conf:"UEFA",xg:"1.60",scorer:"Erling Haaland",style:"Haaland & Friends",
+ traits:{atk:8,def:5,flair:5,disc:6,star:10,sys:5,legacy:2,under:5,chaos:5,ctrl:5,tech:6,phys:8},
+ strengths:["Erling Haaland","Physical power","Direct attacking"],
+ insight:"Norway's entire World Cup identity is Erling Haaland — the most prolific striker of his generation. Service to him is the tactical plan. When it works, it's devastating.",
+ fun:"Norway have beaten Brazil in 4 consecutive matches — one of football's strangest statistical quirks."},
+{name:"Panama",f:"🇵🇦",conf:"CONCACAF",xg:"0.90",scorer:"Jose Fajardo",style:"CONCACAF Warriors",
+ traits:{atk:4,def:6,flair:4,disc:6,star:3,sys:5,legacy:2,under:8,chaos:5,ctrl:5,tech:4,phys:7},
+ strengths:["Physical commitment","CONCACAF qualifying grit","Set pieces"],
+ insight:"Panama play CONCACAF-style football: physical, competitive, and built on set-piece delivery. Their 2018 World Cup qualification brought a nation to tears — they'll bring that emotion again.",
+ fun:"Panama declared a national holiday when they qualified for the 2018 World Cup."},
+{name:"Paraguay",f:"🇵🇾",conf:"CONMEBOL",xg:"1.05",scorer:"Antonio Sanabria",style:"South American Grit",
+ traits:{atk:5,def:7,flair:4,disc:7,star:4,sys:6,legacy:3,under:6,chaos:4,ctrl:6,tech:5,phys:7},
+ strengths:["Defensive resilience","CONMEBOL toughness","Tactical discipline"],
+ insight:"Paraguay's DNA is built on defensive solidity and never giving an inch. They qualified through the brutal CONMEBOL gauntlet, which means they can compete with anyone when organized.",
+ fun:"Paraguay reached the 2010 World Cup quarter-finals — their best-ever result — without conceding a goal in the group stage."},
+{name:"Portugal",f:"🇵🇹",conf:"UEFA",xg:"1.90",scorer:"Cristiano Ronaldo",style:"Star Power & Technical Depth",
+ traits:{atk:8,def:6,flair:7,disc:6,star:9,sys:6,legacy:7,under:2,chaos:4,ctrl:6,tech:8,phys:7},
+ strengths:["Cristiano's mentality","Youth talent explosion","Wide play quality"],
+ insight:"Portugal blend Ronaldo's relentless will with a golden generation of young talent. The question is whether the ego gives way to the system — when it does, Portugal are terrifying.",
+ fun:"Cristiano Ronaldo is international football's all-time top scorer with 130+ goals."},
+{name:"Qatar",f:"🇶🇦",conf:"AFC",xg:"0.90",scorer:"Almoez Ali",style:"Tactical Asian System",
+ traits:{atk:5,def:5,flair:4,disc:6,star:3,sys:7,legacy:1,under:7,chaos:4,ctrl:6,tech:5,phys:5},
+ strengths:["Aspire Academy system","Organized shape","Asian Cup experience"],
+ insight:"Qatar's Aspire Academy has produced a generation of technically disciplined players. They're organized and compact — not flashy, but structured and difficult to break down.",
+ fun:"Qatar won the 2019 Asian Cup on debut, beating Japan in the final — an all-time tournament shock."},
+{name:"Saudi Arabia",f:"🇸🇦",conf:"AFC",xg:"1.10",scorer:"Salem Al-Dawsari",style:"Counter-Attacking Belief",
+ traits:{atk:6,def:5,flair:5,disc:5,star:5,sys:5,legacy:3,under:6,chaos:6,ctrl:5,tech:5,phys:6},
+ strengths:["Giant-killing ability","Passionate support","Fast transitions"],
+ insight:"Saudi Arabia shocked Argentina at the 2022 World Cup — and that belief hasn't left. They play with incredible intensity in early group matches and can hurt anyone on the counter.",
+ fun:"Saudi Arabia's win over Argentina in 2022 was a 1-in-285 upset according to pre-match odds."},
+{name:"Scotland",f:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",conf:"UEFA",xg:"1.15",scorer:"Che Adams",style:"Direct British Football",
+ traits:{atk:5,def:6,flair:4,disc:7,star:4,sys:6,legacy:4,under:6,chaos:5,ctrl:6,tech:5,phys:7},
+ strengths:["Set-piece delivery","Physical commitment","Tartan Army support"],
+ insight:"Scotland's return to major tournaments has given the Tartan Army life. They play direct, competitive football and their fans create the best atmosphere in international football.",
+ fun:"Scotland's Tartan Army fans are legendary — they've won FIFA Fan Awards and are beloved at every tournament."},
+{name:"Senegal",f:"🇸🇳",conf:"CAF",xg:"1.30",scorer:"Sadio Mane",style:"West African Technical Power",
+ traits:{atk:7,def:6,flair:7,disc:5,star:7,sys:5,legacy:3,under:5,chaos:5,ctrl:5,tech:7,phys:8},
+ strengths:["Athletic dominance","Creative wide players","Physical midfield"],
+ insight:"Senegal combine West African flair with genuine European tactical discipline. Their squad depth in the Premier League and Ligue 1 makes them Africa's most consistently dangerous team.",
+ fun:"Senegal's iconic 1-0 win over France in the 2002 World Cup opener remains one of the greatest upsets ever."},
+{name:"South Africa",f:"🇿🇦",conf:"CAF",xg:"1.00",scorer:"Percy Tau",style:"Rainbow Nation Spirit",
+ traits:{atk:5,def:5,flair:5,disc:5,star:4,sys:5,legacy:3,under:7,chaos:5,ctrl:5,tech:5,phys:7},
+ strengths:["Home continent experience","Physical pace","Tournament emotion"],
+ insight:"Bafana Bafana carry the spirit of 2010 — when they hosted and Africa fell in love with the World Cup. They're competitive, physical, and powered by national pride.",
+ fun:"South Africa hosted the 2010 World Cup, the first on African soil, but didn't advance past the group stage."},
+{name:"South Korea",f:"🇰🇷",conf:"AFC",xg:"1.35",scorer:"Son Heung-min",style:"Relentless Running Machine",
+ traits:{atk:6,def:6,flair:5,disc:8,star:8,sys:7,legacy:4,under:4,chaos:4,ctrl:6,tech:7,phys:7},
+ strengths:["Son Heung-min","Tireless pressing","Tactical adaptability"],
+ insight:"South Korea run more than almost any team in world football. Son provides the star quality, but it's the collective engine — the pressing, the tracking, the discipline — that makes them tick.",
+ fun:"South Korea's 2002 World Cup semi-final run as co-hosts remains the best Asian performance in World Cup history."},
+{name:"Spain",f:"🇪🇸",conf:"UEFA",xg:"2.00",scorer:"Lamine Yamal",style:"Tiki-Taka Evolution",
+ traits:{atk:8,def:7,flair:8,disc:7,star:8,sys:9,legacy:8,under:1,chaos:2,ctrl:10,tech:10,phys:5},
+ strengths:["Possession dominance","Youth prodigy pipeline","Tactical sophistication"],
+ insight:"Spain have evolved tiki-taka into something faster, more vertical. Yamal and Nico Williams are the future of football, and the midfield — Pedri, Gavi — might be the best on the planet.",
+ fun:"Lamine Yamal became the youngest-ever European Championship goalscorer at 16 years old in 2024."},
+{name:"Sweden",f:"🇸🇪",conf:"UEFA",xg:"1.25",scorer:"Alexander Isak",style:"Scandinavian Structure",
+ traits:{atk:6,def:7,flair:4,disc:8,star:6,sys:7,legacy:5,under:4,chaos:3,ctrl:7,tech:5,phys:8},
+ strengths:["Defensive organization","Set pieces","Physical presence"],
+ insight:"Post-Zlatan Sweden is built on collective strength. Alexander Isak provides the attacking quality, but the Swedish model is about the system, not the individual.",
+ fun:"Sweden have finished 2nd, 3rd, and 4th at the World Cup — but never won it."},
+{name:"Switzerland",f:"🇨🇭",conf:"UEFA",xg:"1.40",scorer:"Breel Embolo",style:"Multicultural Precision",
+ traits:{atk:6,def:7,flair:5,disc:8,star:5,sys:8,legacy:4,under:4,chaos:3,ctrl:7,tech:6,phys:6},
+ strengths:["Tactical flexibility","Multilingual unity","Tournament consistency"],
+ insight:"Switzerland never flatter to deceive — they're always tough, always organized, and always advance from the group. Their multicultural squad blends Italian, French, German, and Balkan footballing DNA.",
+ fun:"Switzerland have qualified for 5 consecutive World Cups and rarely miss a major tournament."},
+{name:"Tunisia",f:"🇹🇳",conf:"CAF",xg:"1.00",scorer:"Wahbi Khazri",style:"North African Discipline",
+ traits:{atk:5,def:7,flair:5,disc:7,star:4,sys:6,legacy:3,under:6,chaos:4,ctrl:6,tech:6,phys:6},
+ strengths:["Defensive compactness","Set-piece danger","Experienced squad"],
+ insight:"Tunisia are perennial World Cup participants from Africa — always organized, always competitive, rarely embarrassed. They play with North African technical intelligence and defensive pride.",
+ fun:"Tunisia beat France 1-0 at the 2022 World Cup — their first World Cup win since 1978."},
+{name:"Turkiye",f:"🇹🇷",conf:"UEFA",xg:"1.45",scorer:"Arda Guler",style:"Young & Fearless",
+ traits:{atk:7,def:5,flair:7,disc:5,star:7,sys:5,legacy:3,under:5,chaos:6,ctrl:5,tech:7,phys:6},
+ strengths:["Arda Guler's creativity","Passionate fans","Attacking intent"],
+ insight:"Turkiye's golden boy Arda Guler — Real Madrid's prodigy — leads a fearless young squad. When they're on, they play breathtaking attacking football. Consistency is the only question mark.",
+ fun:"Turkiye finished 3rd at the 2002 World Cup, their best-ever result, beating South Korea in the third-place match."},
+{name:"Uruguay",f:"🇺🇾",conf:"CONMEBOL",xg:"1.55",scorer:"Darwin Nunez",style:"South American Steel",
+ traits:{atk:7,def:7,flair:5,disc:7,star:7,sys:6,legacy:7,under:3,chaos:4,ctrl:6,tech:6,phys:7},
+ strengths:["Garra Charrua mentality","Defensive toughness","Clinical finishing"],
+ insight:"Uruguay play with garra — that untranslatable blend of grit, passion, and sheer will. Darwin Nunez provides the chaos up front, and Valverde the engine in midfield. Never count them out.",
+ fun:"Uruguay won the first-ever World Cup in 1930 and have 2 titles despite a population of just 3.5 million."},
+{name:"USA",f:"🇺🇸",conf:"CONCACAF",xg:"1.55",scorer:"Christian Pulisic",style:"Athletic Modern Build",
+ traits:{atk:7,def:6,flair:5,disc:6,star:7,sys:6,legacy:3,under:5,chaos:5,ctrl:6,tech:6,phys:8},
+ strengths:["Athletic depth","European-based core","Home advantage"],
+ insight:"The USMNT's golden generation plays across Europe's top leagues — Pulisic, McKennie, Musah, Reyna. As hosts, the pressure is immense, but the talent pool has never been deeper.",
+ fun:"The USMNT beat England 1-0 at the 1950 World Cup — one of the greatest upsets in football history."},
+{name:"Uzbekistan",f:"🇺🇿",conf:"AFC",xg:"1.00",scorer:"Eldor Shomurodov",style:"Central Asian Grinders",
+ traits:{atk:5,def:6,flair:4,disc:6,star:4,sys:5,legacy:1,under:8,chaos:5,ctrl:5,tech:5,phys:7},
+ strengths:["Physical endurance","Midfield work rate","Asian qualification expertise"],
+ insight:"Uzbekistan finally reach the World Cup after years of near-misses in Asian qualification. They're organized, physical, and play with the hunger of a nation that's waited decades for this moment.",
+ fun:"Uzbekistan have been the 'best team never to qualify' for years — 2026 ends that narrative forever."}
+];
+
+// ─── Quiz Questions ───
+const quizQs=[
+{q:"Do you prefer attacking flair or defensive discipline?",opts:["Attacking flair — goals win games","Balanced — both matter equally","Defensive discipline — clean sheets win trophies"],
+ traits:[{atk:3,flair:2,chaos:1},{atk:1,def:1,ctrl:1,sys:1},{def:3,disc:2,ctrl:1}]},
+{q:"What's your vibe: flair and creativity or structure and control?",opts:["Flair and creativity all day","A bit of both, depending on the opponent","Structure and control, always"],
+ traits:[{flair:3,tech:2,chaos:1},{flair:1,disc:1,tech:1,ctrl:1},{disc:3,sys:2,ctrl:1}]},
+{q:"Build your team around: a superstar or a complete system?",opts:["Give me the superstar","A star within a system","The system is everything"],
+ traits:[{star:3,flair:1,atk:1},{star:2,sys:2},{sys:3,disc:2,ctrl:1}]},
+{q:"Do you prefer legacy powerhouses or rising underdogs?",opts:["Legacy powerhouses — history matters","I respect both equally","Rising underdogs — I love a Cinderella story"],
+ traits:[{legacy:3,star:1},{legacy:1,under:1},{under:3,chaos:1}]},
+{q:"Would you rather win 4-3 or 1-0?",opts:["4-3 every time — entertainment first","2-1 is the sweet spot","1-0 — efficient and clinical"],
+ traits:[{atk:2,chaos:3,flair:1},{atk:1,def:1,ctrl:1},{def:2,disc:2,ctrl:2}]},
+{q:"Matchday energy: loud passionate fan or calm tactical observer?",opts:["LOUD. Drums, flares, songs — the full experience","Somewhere in between","Calm observer — I'm reading the tactical patterns"],
+ traits:[{chaos:2,flair:1,phys:1,under:1},{chaos:1,ctrl:1},{ctrl:3,disc:1,sys:1}]},
+{q:"Technical skill or physical dominance?",opts:["Technical skill — the beautiful game","A blend of both","Physical dominance — outwork everyone"],
+ traits:[{tech:3,flair:1},{tech:1,phys:1},{phys:3,disc:1}]}
+];
+
+// ─── Did You Know facts ───
+const funFacts=[
+"The 2026 World Cup will be the largest sporting event in history, with 104 matches across 39 days.",
+"MetLife Stadium's pitch will be lowered by 7 feet to accommodate a natural grass field for the Final.",
+"Estadio Azteca is the only stadium to host 3 World Cup tournaments — 1970, 1986, and now 2026.",
+"The 2026 World Cup ball is expected to contain a microchip for instant offside technology.",
+"Kansas City will host base camps for 4 national teams — Argentina, England, Netherlands, and Algeria.",
+"Haiti last appeared at a World Cup in 1974 — their 2026 qualification ended a 52-year wait.",
+"Brazil have played in every single World Cup since the tournament began in 1930.",
+"The 2026 World Cup is the first to span two continents (North America) across three countries.",
+"Curacao's World Cup squad features players who were born in the Netherlands, thanks to the islands' Kingdom ties.",
+"Germany were the first team to pick their base camp — choosing the Graylyn Estate in Winston-Salem, NC.",
+"France have been in 4 of the last 6 World Cup Finals — the most dominant run in modern history.",
+"Jordan will make their World Cup debut in 2026, riding momentum from their 2024 Asian Cup Final appearance.",
+"Morocco became the first African nation to reach a World Cup semi-final in 2022.",
+"The combined capacity of all 16 stadiums exceeds 1.1 million seats.",
+"Uzbekistan's World Cup qualification in 2026 ended decades of being 'the best team never to qualify.'",
+"Cape Verde's population of 600,000 makes them the smallest nation to qualify for a 48-team World Cup.",
+"Norway's Erling Haaland scored 5 goals in a single match at the U-20 World Cup in 2019.",
+"AT&T Stadium in Dallas can hold 94,000 fans — more than any other venue in the tournament.",
+"Spain's Lamine Yamal will be 19 at the 2026 World Cup — he scored in the Euro 2024 semi-final at age 16.",
+"Australia's Socceroos hold the record for the largest international victory: 31-0 vs American Samoa in 2001."
+];
+
+// ══════════════════════════════════════════════════════════════
+// JAVASCRIPT — RENDER FUNCTIONS
+// ══════════════════════════════════════════════════════════════
+
+// ─── Venues ───
+function renderVenues(filter='all'){
+  const d=filter==='all'?venues:venues.filter(v=>v.co===filter);
+  document.getElementById('venuesGrid').innerHTML=d.map(v=>`
+    <div class="card v-card" data-co="${v.co}">
+      <div class="v-head"><h3>${v.ic} ${v.fifa}</h3><span class="badge badge-${v.co}">${v.co==='usa'?'🇺🇸 USA':v.co==='mex'?'🇲🇽 MEX':'🇨🇦 CAN'}</span></div>
+      <div class="v-body">
+        <div class="v-city">${v.city}</div>
+        <div class="v-stat"><span>Official Name</span><span>${v.name}</span></div>
+        <div class="v-stat"><span>Capacity</span><span>${v.cap}</span></div>
+        <div class="v-hl">${v.hl}</div>
+      </div>
+    </div>`).join('');
+}
+
+function filterVenues(f,e){
+  document.querySelectorAll('#venueFilters .fbtn').forEach(b=>b.classList.remove('on'));
+  e.target.classList.add('on');
+  renderVenues(f);
+}
+
+function buildVenueFilters(){
+  document.getElementById('venueFilters').innerHTML=
+    ['all','usa','mex','can'].map(f=>`<button class="fbtn${f==='all'?' on':''}" onclick="filterVenues('${f}',event)">${f==='all'?'All (16)':f==='usa'?'USA (11)':f==='mex'?'Mexico (3)':'Canada (2)'}</button>`).join('');
+}
+
+// ─── Groups ───
+function renderGroups(){
+  document.getElementById('groupsGrid').innerHTML=groups.map(g=>`
+    <div class="card g-card reveal">
+      <h3>Group ${g.n}</h3>
+      ${g.teams.map(t=>`<div class="g-team"><span class="g-flag">${t.f}</span><span>${t.name}</span></div>`).join('')}
+    </div>`).join('');
+}
+
+// ─── Camps ───
+function renderCamps(){
+  document.getElementById('campsGrid').innerHTML=camps.map(c=>`
+    <div class="card c-card reveal" data-t="${c.team.toLowerCase()}" data-c="${c.city.toLowerCase()}">
+      <h3><span style="font-size:1.4rem">${c.f}</span> ${c.team} <span class="grp">Group ${c.g}</span></h3>
+      <div class="c-loc">📍 ${c.city}</div>
+      <div class="c-det"><strong>Hotel:</strong> ${c.hotel}</div>
+      <div class="c-det"><strong>Training:</strong> ${c.train}</div>
+    </div>`).join('');
+}
+
+function filterCamps(q){
+  const s=q.toLowerCase();
+  document.querySelectorAll('.c-card').forEach(c=>{
+    c.style.display=(c.dataset.t.includes(s)||c.dataset.c.includes(s))?'':'none';
+  });
+}
+
+// ─── Team Explorer ───
+const styleFilters=['All','Flair','Control','Underdog','Defensive','Physical','Technical'];
+
+function renderExplorerFilters(){
+  document.getElementById('teFilters').innerHTML=styleFilters.map(s=>
+    `<button class="fbtn${s==='All'?' on':''}" onclick="filterExplorer('${s}',event)">${s}</button>`
+  ).join('');
+}
+
+function filterExplorer(style,e){
+  document.querySelectorAll('#teFilters .fbtn').forEach(b=>b.classList.remove('on'));
+  e.target.classList.add('on');
+  renderExplorer(style);
+}
+
+function renderExplorer(style='All'){
+  let list=[...T];
+  if(style!=='All'){
+    const m={Flair:'flair',Control:'ctrl',Underdog:'under',Defensive:'def',Physical:'phys',Technical:'tech'};
+    const key=m[style];
+    list=list.filter(t=>t.traits[key]>=7).sort((a,b)=>b.traits[key]-a.traits[key]);
+  }
+  document.getElementById('teGrid').innerHTML=list.map(t=>`
+    <div class="card te-card" onclick="openModal('${t.name}')">
+      <div class="te-flag">${t.f}</div>
+      <div class="te-name">${t.name}</div>
+      <div class="te-style">${t.style}</div>
+    </div>`).join('');
+}
+
+// ─── Modal ───
+function openModal(name){
+  const t=T.find(x=>x.name===name);
+  if(!t)return;
+  document.getElementById('modalContent').innerHTML=`
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <h3><span style="font-size:1.8rem">${t.f}</span> ${t.name}</h3>
+    <div class="m-style">${t.style} · ${t.conf}</div>
+    <div class="m-row"><span>Est. xG</span><span>${t.xg}</span></div>
+    <div class="m-row"><span>Key Player</span><span>${t.scorer}</span></div>
+    <div class="m-strengths">${t.strengths.map(s=>`<span>${s}</span>`).join('')}</div>
+    <div class="m-insight">${t.insight}</div>
+    <div class="m-fun">💡 ${t.fun}</div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ─── Compare ───
+function buildCompareSelects(){
+  const opts=T.map(t=>`<option value="${t.name}">${t.f} ${t.name}</option>`).join('');
+  document.getElementById('cmpA').innerHTML=opts;
+  document.getElementById('cmpB').innerHTML=opts;
+  document.getElementById('cmpB').selectedIndex=1;
+}
+
+function renderCompare(){
+  const a=T.find(t=>t.name===document.getElementById('cmpA').value);
+  const b=T.find(t=>t.name===document.getElementById('cmpB').value);
+  if(!a||!b)return;
+  const bars=['atk','def','flair','disc','tech','phys','ctrl','chaos'].map(k=>{
+    const labels={atk:'Attack',def:'Defense',flair:'Flair',disc:'Discipline',tech:'Technical',phys:'Physical',ctrl:'Control',chaos:'Chaos'};
+    return `<div class="cmp-bar-wrap">
+      <div class="cmp-bar-label"><span>${labels[k]}</span><span>${a.traits[k]} vs ${b.traits[k]}</span></div>
+      <div class="cmp-bar"><div class="cmp-bar-fill gold" style="width:${a.traits[k]*10}%"></div></div>
+    </div>`;
+  });
+  const barsB=bars.map((_,i)=>{
+    const k=['atk','def','flair','disc','tech','phys','ctrl','chaos'][i];
+    const labels={atk:'Attack',def:'Defense',flair:'Flair',disc:'Discipline',tech:'Technical',phys:'Physical',ctrl:'Control',chaos:'Chaos'};
+    return `<div class="cmp-bar-wrap">
+      <div class="cmp-bar-label"><span>${labels[k]}</span><span>${b.traits[k]}</span></div>
+      <div class="cmp-bar"><div class="cmp-bar-fill blue" style="width:${b.traits[k]*10}%"></div></div>
+    </div>`;
+  });
+  document.getElementById('cmpResult').innerHTML=`
+    <div class="card cmp-team">
+      <div class="cmpf">${a.f}</div><div class="cmpn">${a.name}</div>
+      <div style="font-size:.85rem;color:var(--wc-gold);margin-bottom:10px">${a.style}</div>
+      ${bars.join('')}
+      <div class="cmp-traits">${a.strengths.map(s=>`<span>${s}</span>`).join('')}</div>
+    </div>
+    <div class="card cmp-team">
+      <div class="cmpf">${b.f}</div><div class="cmpn">${b.name}</div>
+      <div style="font-size:.85rem;color:var(--wc-gold);margin-bottom:10px">${b.style}</div>
+      ${barsB.join('')}
+      <div class="cmp-traits">${b.strengths.map(s=>`<span>${s}</span>`).join('')}</div>
+    </div>`;
+}
+
+// ─── Did You Know ───
+let lastFact=-1;
+function newFact(){
+  let idx;
+  do{idx=Math.floor(Math.random()*funFacts.length);}while(idx===lastFact);
+  lastFact=idx;
+  const el=document.getElementById('dykText');
+  el.style.opacity=0;
+  setTimeout(()=>{el.textContent=funFacts[idx];el.style.opacity=1;},250);
+  el.style.transition='opacity .25s';
+}
+
+// ══════════════════════════════════════════════════════════════
+// JAVASCRIPT — QUIZ ENGINE
+// ══════════════════════════════════════════════════════════════
+let qIdx=0;
+const userTraits={atk:0,def:0,flair:0,disc:0,star:0,sys:0,legacy:0,under:0,chaos:0,ctrl:0,tech:0,phys:0};
+
+function startQuiz(){
+  qIdx=0;
+  Object.keys(userTraits).forEach(k=>userTraits[k]=0);
+  document.getElementById('quizResult').classList.remove('show');
+  document.getElementById('quizLive').style.display='block';
+  renderQ();
+}
+
+function renderQ(){
+  const pct=((qIdx)/quizQs.length)*100;
+  document.getElementById('qBar').style.width=pct+'%';
+  const q=quizQs[qIdx];
+  document.getElementById('qContent').innerHTML=`
+    <div class="q-num">Question ${qIdx+1} of ${quizQs.length}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-options">
+      ${q.opts.map((o,i)=>`<button class="q-opt" onclick="pickAnswer(${i})">${o}</button>`).join('')}
+    </div>`;
+}
+
+function pickAnswer(i){
+  // highlight
+  document.querySelectorAll('.q-opt').forEach((b,j)=>{
+    if(j===i)b.classList.add('picked');
+    b.style.pointerEvents='none';
+  });
+  // add traits
+  const add=quizQs[qIdx].traits[i];
+  Object.keys(add).forEach(k=>userTraits[k]+=add[k]);
+
+  setTimeout(()=>{
+    qIdx++;
+    if(qIdx>=quizQs.length){
+      showQuizResults();
+    }else{
+      renderQ();
+    }
+  },400);
+}
+
+// ══════════════════════════════════════════════════════════════
+// JAVASCRIPT — MATCHING ALGORITHM
+// ══════════════════════════════════════════════════════════════
+function calcMatch(team){
+  const keys=Object.keys(userTraits);
+  // normalise user traits to 0-10 range
+  const maxU=Math.max(...keys.map(k=>userTraits[k]),1);
+  let dot=0,magU=0,magT=0;
+  keys.forEach(k=>{
+    const u=(userTraits[k]/maxU)*10;
+    const t=team.traits[k];
+    dot+=u*t;
+    magU+=u*u;
+    magT+=t*t;
+  });
+  return dot/(Math.sqrt(magU)*Math.sqrt(magT)+0.001);
+}
+
+function getTopMatches(){
+  return T.map(t=>({...t,score:calcMatch(t)})).sort((a,b)=>b.score-a.score);
+}
+
+// ══════════════════════════════════════════════════════════════
+// JAVASCRIPT — QUIZ RESULTS
+// ══════════════════════════════════════════════════════════════
+function showQuizResults(){
+  document.getElementById('qBar').style.width='100%';
+  document.getElementById('quizLive').style.display='none';
+
+  const ranked=getTopMatches();
+  const top=ranked[0], second=ranked[1], third=ranked[2];
+
+  // rarity from localStorage
+  const counts=JSON.parse(localStorage.getItem('wc26_counts')||'{}');
+  // seed if empty
+  if(Object.keys(counts).length===0){
+    T.forEach(t=>{counts[t.name]=Math.floor(Math.random()*8)+1;});
+  }
+  counts[top.name]=(counts[top.name]||0)+1;
+  localStorage.setItem('wc26_counts',JSON.stringify(counts));
+  const total=Object.values(counts).reduce((a,b)=>a+b,0);
+  const pct=((counts[top.name]/total)*100).toFixed(1);
+
+  // why text
+  const topTraits=Object.entries(userTraits).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]);
+  const traitNames={atk:'attacking intent',def:'defensive solidity',flair:'creative flair',disc:'tactical discipline',star:'star power',sys:'system play',legacy:'legacy appreciation',under:'underdog spirit',chaos:'beautiful chaos',ctrl:'controlled precision',tech:'technical quality',phys:'physical dominance'};
+  const whyBits=topTraits.map(t=>traitNames[t]).join(', ');
+
+  const r=document.getElementById('quizResult');
+  r.innerHTML=`
+    <div class="qr-flag">${top.f}</div>
+    <div class="qr-label">Your 2026 World Cup Team Is</div>
+    <div class="qr-team">${top.name}</div>
+    <div class="qr-why">Your football DNA is built on ${whyBits} — that maps perfectly to ${top.name}'s identity as a ${top.style.toLowerCase()} side.</div>
+    <div class="qr-rarity">Only ${pct}% of fans matched with ${top.name}</div>
+
+    <div class="qr-top3">
+      ${[top,second,third].map((m,i)=>`
+        <div class="card qr-match">
+          <div class="rank">${i===0?'#1 Best Match':i===1?'#2 Runner-Up':'#3 Close Call'}</div>
+          <div class="mflag">${m.f}</div>
+          <div class="mname">${m.name}</div>
+          <div class="mscore">${(m.score*100).toFixed(0)}% match</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="qr-profile">
+      <h4>${top.f} ${top.name} — Full Profile</h4>
+      <div class="pr-grid">
+        <div class="pr-item"><div class="pr-label">Playing Style</div><div class="pr-val">${top.style}</div></div>
+        <div class="pr-item"><div class="pr-label">Confederation</div><div class="pr-val">${top.conf}</div></div>
+        <div class="pr-item"><div class="pr-label">Est. xG</div><div class="pr-val">${top.xg}</div></div>
+        <div class="pr-item"><div class="pr-label">Key Player</div><div class="pr-val">${top.scorer}</div></div>
+        <div class="pr-strengths">${top.strengths.map(s=>`<span>${s}</span>`).join('')}</div>
+        <div class="pr-insight">${top.insight}</div>
+        <div class="pr-fun">💡 ${top.fun}</div>
+      </div>
+    </div>
+
+    <div class="share-row" id="shareRow">
+      <button class="share-btn" onclick="copyResult()"><span class="share-label">📋 Copy Result</span></button>
+      <button class="share-btn" onclick="shareNative()">📤 Share</button>
+      <button class="share-btn" onclick="shareTwitter()">𝕏 Post</button>
+    </div>
+
+    <button class="qr-restart" onclick="startQuiz()">Take It Again</button>`;
+
+  r.classList.add('show');
+  // store for share
+  window._quizResult={team:top.name,flag:top.f};
+}
+
+// ══════════════════════════════════════════════════════════════
+// JAVASCRIPT — SHARE FUNCTIONS
+// ══════════════════════════════════════════════════════════════
+function getShareText(){
+  const r=window._quizResult;
+  return `I got ${r.team} ${r.flag} as my 2026 World Cup team! Who did you get? ⚽🏆`;
+}
+
+function copyResult(){
+  navigator.clipboard.writeText(getShareText()).then(()=>{
+    const btn=event.target.closest('.share-btn');
+    const orig=btn.innerHTML;
+    btn.innerHTML='✅ Copied!';
+    setTimeout(()=>btn.innerHTML=orig,2000);
+  });
+}
+
+function shareNative(){
+  if(navigator.share){
+    navigator.share({title:'My 2026 World Cup Team',text:getShareText()}).catch(()=>{});
+  }else{
+    copyResult();
+  }
+}
+
+function shareTwitter(){
+  const text=encodeURIComponent(getShareText());
+  window.open(`https://twitter.com/intent/tweet?text=${text}`,'_blank');
+}
+
+// ══════════════════════════════════════════════════════════════
+// JAVASCRIPT — COUNTDOWN
+// ══════════════════════════════════════════════════════════════
+function updateCD(){
+  const kick=new Date('2026-06-11T00:00:00-05:00'),now=new Date(),d=kick-now;
+  if(d<=0){document.getElementById('countdown').innerHTML='<div style="font-family:Oswald;font-size:2rem;color:var(--wc-gold)">THE WORLD CUP IS HERE!</div>';return;}
+  const days=Math.floor(d/864e5),hrs=Math.floor((d/36e5)%24),min=Math.floor((d/6e4)%60),sec=Math.floor((d/1e3)%60);
+  document.getElementById('countdown').innerHTML=
+    `<div class="cd-item"><div class="cd-num">${days}</div><div class="cd-label">Days</div></div>
+     <div class="cd-item"><div class="cd-num">${hrs}</div><div class="cd-label">Hours</div></div>
+     <div class="cd-item"><div class="cd-num">${min}</div><div class="cd-label">Min</div></div>
+     <div class="cd-item"><div class="cd-num">${sec}</div><div class="cd-label">Sec</div></div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// JAVASCRIPT — PARTICLES, SCROLL, NAV
+// ══════════════════════════════════════════════════════════════
+function createParticles(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(6+Math.random()*8)+'s';
+    p.style.animationDelay=(Math.random()*6)+'s';
+    p.style.bottom='-10px';
+    c.appendChild(p);
+  }
+}
+
+const revealObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08});
+
+function observeAll(){document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));}
+
+function updateNav(){
+  const ids=['venues','groups','camps','quiz','explorer','compare','dyk'];
+  const pos=window.scrollY+130;
+  ids.forEach(id=>{
+    const s=document.getElementById(id),a=document.querySelector(`nav a[href="#${id}"]`);
+    if(s&&a){
+      if(pos>=s.offsetTop&&pos<s.offsetTop+s.offsetHeight)a.classList.add('active');
+      else a.classList.remove('active');
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// JAVASCRIPT — INITIALIZATION
+// ══════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  createParticles();
+  buildVenueFilters();
+  renderVenues();
+  renderGroups();
+  renderCamps();
+  startQuiz();
+  renderExplorerFilters();
+  renderExplorer();
+  buildCompareSelects();
+  renderCompare();
+  newFact();
+  updateCD();
+  setInterval(updateCD,1000);
+  observeAll();
+  window.addEventListener('scroll',updateNav);
+  // keyboard close modal
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+});
+</script>
+</body>
+</html>
